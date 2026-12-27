@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="A visual guide to the Anchorage Digital paper Post-Quantum Key Migration via Zero-Knowledge Proofs of Hash Preimage Knowledge.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151515'/%3E%3Cpath d='M7 17l6 6L25 9' stroke='%23d7a28e' fill='none' stroke-width='3'/%3E%3C/svg%3E">
+  <meta name="robots" content="noindex, nofollow, nosnippet, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, nosnippet, noarchive">
+  <meta name="bingbot" content="noindex, nofollow, nosnippet, noarchive">
+  <title>Post-Quantum Key Migration — Research paper</title>
+  <link rel="stylesheet" href="work.css">
+</head>
+<body class="work quantum-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back" href="index.html">← Selected work</a>
+      <span class="series">Anchorage Digital · 2026</span>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Anchorage Digital · Research paper</p>
+        <h1>Post-Quantum<br><span class="accent">Key Migration</span></h1>
+        <p class="subtitle">via zero-knowledge proofs of hash preimage knowledge</p>
+        <p class="dek">Let the owner of a frozen account prove they hold the key, derive a post-quantum replacement, and migrate — without ever revealing the secret itself.</p>
+        <div class="action-row">
+          <a class="button" href="https://learn.anchorage.com/Anchorage-Digital-Quantum-Turnstile-Merged.pdf" target="_blank" rel="noopener noreferrer">Read the paper <span aria-hidden="true">↗</span></a>
+          <span class="meta">March 2026<br>50 pages · PDF</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="paper-stack">
+          <a class="preview preview-paper" href="https://learn.anchorage.com/Anchorage-Digital-Quantum-Turnstile-Merged.pdf" target="_blank" rel="noopener noreferrer" aria-label="Read Post-Quantum Key Migration as a PDF">
+            <img src="assets/quantum-cover.webp" width="760" height="984" alt="Cover of the paper: Post-Quantum Key Migration via Zero-Knowledge Proofs of Hash Preimage Knowledge.">
+          </a>
+          <p class="preview-caption">Anchorage Digital<br>March 2026</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="quote-band" aria-label="Quote from the paper">
+      <blockquote>The funds are safe but inaccessible.</blockquote>
+      <p class="source">Executive summary</p>
+    </section>
+
+    <section class="section split">
+      <div>
+        <header class="section-head">
+          <span class="section-no">01</span>
+          <div>
+            <p class="eyebrow">The problem</p>
+            <h2>A hash hides the key. It can also lock the door.</h2>
+          </div>
+        </header>
+        <p>Many Bitcoin accounts bind spending to a hash of a public key, H(P). That is a quiet defence: a sufficiently powerful quantum computer running Shor’s algorithm could derive a private key from an exposed public key, but it cannot invert the hash to recover that public key.</p>
+        <p>The catch is what happens when old signatures are switched off to stop quantum theft. Those accounts are safe at rest, but their owners can no longer sign. Safe, and frozen.</p>
+        <p>So the paper asks a narrower question: how can the owner of a hashed account prove they still hold the private key — without ever revealing it?</p>
+      </div>
+
+      <aside class="notation" aria-label="The two states">
+        <div class="notation-row">
+          <span class="notation-label">Public key exposed</span>
+          <p class="notation-big">P</p>
+          <p class="notation-copy">A future quantum computer could use Shor’s algorithm to derive the private key.</p>
+        </div>
+        <div class="notation-row is-calm">
+          <span class="notation-label">Public key hidden</span>
+          <p class="notation-big">H(P)</p>
+          <p class="notation-copy">Out of reach of Shor’s algorithm. Also frozen once old signatures are disabled.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section class="section" id="turnstile">
+      <header class="section-head">
+        <span class="section-no">02</span>
+        <div>
+          <p class="eyebrow">The construction</p>
+          <h2>One transaction. Three moves.</h2>
+        </div>
+      </header>
+      <p class="section-intro">A single non-interactive proof moves a frozen account from ECDSA to a post-quantum signature scheme. This is the paper’s turnstile.</p>
+
+      <ol class="steps">
+        <li>
+          <span class="step-no">01</span>
+          <h3>Prove ownership</h3>
+          <p>A STARK demonstrates knowledge of the private key behind H(P). The proof reveals neither the private key nor the public key.</p>
+        </li>
+        <li>
+          <span class="step-no">02</span>
+          <h3>Derive the new key</h3>
+          <p>Inside the proof, HKDF derives a post-quantum key pair from the original private key. The same secret always produces the same new key.</p>
+        </li>
+        <li>
+          <span class="step-no">03</span>
+          <h3>Re-register</h3>
+          <p>The verifier accepts the proof and atomically replaces the old signing rules with the new post-quantum key. The balance does not move.</p>
+        </li>
+      </ol>
+
+      <p class="note"><span class="label">After migration</span>The original private key, or the seed phrase it came from, remains the only backup secret.</p>
+    </section>
+
+    <section class="section">
+      <header class="section-head">
+        <span class="section-no">03</span>
+        <div>
+          <p class="eyebrow">Contribution &amp; limits</p>
+          <h2>An idea, made concrete.</h2>
+        </div>
+      </header>
+      <p class="section-intro">Hash commitments as a quantum-safe anchor were already being discussed. This paper turns the observation into a complete protocol — and is direct about its edges.</p>
+
+      <div class="ledger">
+        <div class="ledger-col">
+          <h3>What it adds</h3>
+          <ul class="checks">
+            <li><span class="sign">+</span><span><strong>Formal construction.</strong> Defines the NP relation, proves correctness and soundness, and gives a security reduction.</span></li>
+            <li><span class="sign">+</span><span><strong>Deterministic binding.</strong> The new key is derived from the old one inside the proof. An attacker with the old key can’t register a different post-quantum key; at worst, it’s a race.</span></li>
+            <li><span class="sign">+</span><span><strong>General.</strong> Parameterized over the hash function, curve and post-quantum signature scheme.</span></li>
+          </ul>
+        </div>
+        <div class="ledger-col is-limits">
+          <h3>What it doesn’t do</h3>
+          <ul class="checks">
+            <li><span class="sign">−</span><span><strong>Scope.</strong> Only for accounts whose public keys have never been exposed — roughly two-thirds of the circulating supply, by the paper’s estimate. P2PK outputs, Taproot key-path outputs and any address that has been spent from have to migrate proactively.</span></li>
+            <li><span class="sign">−</span><span><strong>Not a stolen-seed defence.</strong> Direct compromise of the private key defeats any scheme that derives the new key from it.</span></li>
+            <li><span class="sign">−</span><span><strong>Proof size.</strong> 2–10 MB today. Aggregation and recursive compression may shrink that; they are not yet demonstrated at this scale.</span></li>
+            <li><span class="sign">−</span><span><strong>Formal gap.</strong> Quantum knowledge-soundness for Fiat–Shamir STARKs is not fully proven. The authors say so.</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <header class="section-head">
+        <span class="section-no">04</span>
+        <div>
+          <p class="eyebrow">Feasibility</p>
+          <h2>Heavy to prove. Cheap to check.</h2>
+        </div>
+      </header>
+
+      <div class="metrics">
+        <div class="metric-item">
+          <span class="metric-value">5–30<small>s</small></span>
+          <p>Proof generation with consumer hardware and GPU acceleration.</p>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">2–10<small>MB</small></span>
+          <p>Proof size per migration.</p>
+        </div>
+        <div class="metric-item">
+          <span class="metric-value">&lt;10<small>ms</small></span>
+          <p>Verification time on a standard CPU.</p>
+        </div>
+      </div>
+      <p class="small">Figures are the paper’s estimates. Proof size is the main practical constraint.</p>
+
+      <div class="context">
+        <span class="label">Where it fits</span>
+        <p>A concrete Phase C for the QBIP migration framework, and complementary to BIP-360’s post-quantum output type.</p>
+      </div>
+    </section>
+
+    <section class="closing">
+      <div>
+        <p class="eyebrow">Read the paper</p>
+        <h2>The full construction, proofs and limits.</h2>
+        <p>50 pages from Anchorage Digital, March 2026.</p>
+      </div>
+      <a class="button" href="https://learn.anchorage.com/Anchorage-Digital-Quantum-Turnstile-Merged.pdf" target="_blank" rel="noopener noreferrer">Open the PDF <span aria-hidden="true">↗</span></a>
+    </section>
+
+    <nav class="pager" aria-label="Selected work">
+      <a href="index.html"><span class="label">Back</span><span class="pager-title">← Selected work</span></a>
+      <a class="next" href="op-next.html"><span class="label">Next</span><span class="pager-title">Scaling Bitcoin L1 with vaults →</span></a>
+    </nav>
+  </main>
+</body>
+</html>

@@ -64,6 +64,7 @@
       text-decoration: none;
     }
     a::after { content: "↗" / ""; flex: none; }
+    a[href$=".html"]::after { content: "→" / ""; }
     a:hover, a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
     a:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
     @media (max-width: 34rem) {
@@ -82,10 +83,10 @@
     </ul>
     <h2>Selected work</h2>
     <ul class="work" role="list">
-      <li><a href="https://www.youtube.com/watch?v=HMOSIujbfUo" target="_blank" rel="nofollow noopener noreferrer">OP_NEXT — Scaling Bitcoin L1 With Vaults</a></li>
+      <li><a href="op-next.html">OP_NEXT — Scaling Bitcoin L1 With Vaults</a></li>
       <li><a href="https://btcpp.dev/durham" target="_blank" rel="nofollow noopener noreferrer">bitcoin++ — Covenant Soft Forks</a></li>
       <li><a href="https://blockspace.media/podcast/op_vault-a-custodians-perspective/" target="_blank" rel="nofollow noopener noreferrer">Blockspace — OP_VAULT, A Custodian's Perspective</a></li>
-      <li><a href="https://learn.anchorage.com/Anchorage-Digital-Quantum-Turnstile-Merged.pdf" target="_blank" rel="nofollow noopener noreferrer">Anchorage Digital — Post-Quantum Key Migration (PDF)</a></li>
+      <li><a href="quantum.html">Anchorage Digital — Post-Quantum Key Migration</a></li>
       <li><a href="https://github.com/campion21" target="_blank" rel="nofollow noopener noreferrer">GitHub</a></li>
     </ul>
   </main>

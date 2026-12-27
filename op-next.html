@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#090909">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Visual notes for Scaling Bitcoin L1 With Vaults, an OP_NEXT 2025 talk about velocity control, reactive security and the economic case for Bitcoin vaults.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151515'/%3E%3Cpath d='M7 17l6 6L25 9' stroke='%23d7a28e' fill='none' stroke-width='3'/%3E%3C/svg%3E">
+  <meta name="robots" content="noindex, nofollow, nosnippet, noarchive">
+  <meta name="googlebot" content="noindex, nofollow, nosnippet, noarchive">
+  <meta name="bingbot" content="noindex, nofollow, nosnippet, noarchive">
+  <title>Scaling Bitcoin L1 With Vaults — OP_NEXT 2025</title>
+  <link rel="stylesheet" href="work.css">
+</head>
+<body class="work talk-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="back" href="index.html">← Selected work</a>
+      <span class="series">OP_NEXT 2025</span>
+    </div>
+  </header>
+
+  <main id="main" class="page">
+    <section class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">OP_NEXT 2025 · Talk</p>
+        <h1>Scaling<br>Bitcoin L1<br><span class="accent">with vaults</span></h1>
+        <p class="dek">What if a stolen key didn’t mean a lost coin? A concrete case for giving Bitcoin’s base layer a time window — and a reason to upgrade that users can feel.</p>
+        <div class="action-row">
+          <a class="button" href="https://www.youtube.com/watch?v=HMOSIujbfUo" target="_blank" rel="noopener noreferrer">Watch the talk <span aria-hidden="true">↗</span></a>
+          <span class="meta">28 min<br>OP_NEXT 2025</span>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <a class="preview preview-talk" href="https://www.youtube.com/watch?v=HMOSIujbfUo" target="_blank" rel="noopener noreferrer" aria-label="Watch Scaling Bitcoin L1 With Vaults on YouTube">
+          <img src="assets/opnext-thumbnail.jpg" width="1280" height="720" alt="Official YouTube thumbnail for the talk, with mint-green text reading “Scaling Base Layer Security w/ Vaults” beside a portrait of Sean Ryan.">
+        </a>
+      </div>
+    </section>
+
+    <section class="quote-band" aria-label="Quote from the talk">
+      <blockquote>This basically allows you to recover from a private key compromise without losing funds.</blockquote>
+      <p class="source">From the talk · <a href="https://www.youtube.com/watch?v=HMOSIujbfUo&amp;t=413s" target="_blank" rel="noopener noreferrer">06:53</a></p>
+    </section>
+
+    <section class="section" id="mechanism">
+      <header class="section-head">
+        <span class="section-no">01</span>
+        <div>
+          <p class="eyebrow">The mechanism</p>
+          <h2>A spend takes two blocks. That gap is the feature.</h2>
+        </div>
+      </header>
+      <p class="section-intro">A vault is a covenant that makes a withdrawal take two transactions in two blocks. The first signals an attempted spend. The second can still be stopped.</p>
+
+      <ol class="flow">
+        <li>
+          <span class="flow-no">01</span>
+          <h3>Vault</h3>
+          <p>Coins sit under a script with a trigger path and a recovery path.</p>
+        </li>
+        <li>
+          <span class="flow-no">02</span>
+          <h3>Trigger</h3>
+          <p>A spend is attempted. The first transaction starts a clock; nothing has moved yet.</p>
+        </li>
+        <li class="is-window">
+          <span class="flow-no">03</span>
+          <h3>Window</h3>
+          <p>A configurable delay. An alert lets you sweep the coins to a recovery address.</p>
+        </li>
+        <li>
+          <span class="flow-no">04</span>
+          <h3>Withdraw</h3>
+          <p>If no one intervenes, a second transaction completes the spend after the delay.</p>
+        </li>
+      </ol>
+
+      <div class="flow-foot">
+        <p><span class="label">Watchtower</span>It only has to be online once during the delay — not 24/7.</p>
+        <p><span class="label">Proposal</span>OP_VAULT is the most concrete design and leans on CTV. Vaults are a pattern; implementations vary.</p>
+      </div>
+    </section>
+
+    <section class="section split">
+      <div>
+        <header class="section-head">
+          <span class="section-no">02</span>
+          <div>
+            <p class="eyebrow">The bigger case</p>
+            <h2>Scaling is not just throughput.</h2>
+          </div>
+        </header>
+        <p>Low fees make the usual blockspace pitch hard to feel. This talk asks a different question: what makes more people comfortable self-custodying — and what makes Bitcoin more useful once they do?</p>
+        <p>Vaults give that question a concrete answer. They add <strong>velocity control</strong> for individuals, <strong>reactive security</strong> for custodians, and more expressive terms for Bitcoin as base money.</p>
+      </div>
+
+      <aside class="chapters" aria-label="Talk chapters">
+        <p class="eyebrow">Jump to</p>
+        <ol>
+          <li><a href="https://www.youtube.com/watch?v=HMOSIujbfUo&amp;t=110s" target="_blank" rel="noopener noreferrer"><span class="time">01:50</span><span>What a vault is</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=HMOSIujbfUo&amp;t=301s" target="_blank" rel="noopener noreferrer"><span class="time">05:01</span><span>Velocity control</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=HMOSIujbfUo&amp;t=459s" target="_blank" rel="noopener noreferrer"><span class="time">07:39</span><span>Watchtowers, without the 24/7 server</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=HMOSIujbfUo&amp;t=777s" target="_blank" rel="noopener noreferrer"><span class="time">12:57</span><span>Scaling beyond throughput</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=HMOSIujbfUo&amp;t=1340s" target="_blank" rel="noopener noreferrer"><span class="time">22:20</span><span>From digital gold to base money</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+          <li><a href="https://www.youtube.com/watch?v=HMOSIujbfUo&amp;t=1501s" target="_blank" rel="noopener noreferrer"><span class="time">25:01</span><span>The takeaway</span><span class="arrow" aria-hidden="true">↗</span></a></li>
+        </ol>
+      </aside>
+    </section>
+
+    <nav class="pager" aria-label="Selected work">
+      <a href="index.html"><span class="label">Back</span><span class="pager-title">← Selected work</span></a>
+      <a class="next" href="quantum.html"><span class="label">Next</span><span class="pager-title">Post-Quantum Key Migration →</span></a>
+    </nav>
+  </main>
+</body>
+</html>
