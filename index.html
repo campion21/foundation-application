@@ -11,318 +11,83 @@
   <meta name="robots" content="noindex, nofollow, nosnippet, noarchive">
   <meta name="googlebot" content="noindex, nofollow, nosnippet, noarchive">
   <meta name="bingbot" content="noindex, nofollow, nosnippet, noarchive">
-  <title>Before you sign | Bitcoin &amp; customer experience</title>
+  <title>Foundation · Head of Customer Experience</title>
   <style>
     :root {
       color-scheme: dark;
-      --black: #090909;
-      --panel: #151515;
-      --text: #f3f1ed;
-      --soft: #c4c0bb;
-      --muted: #aaa39e;
-      --line: #383431;
-      --copper: #bd8977;
-      --copper-bright: #d7a28e;
-      --font: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --display: Elza, "Elza Medium", "Helvetica Neue", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: ui-monospace, "SFMono-Regular", Consolas, monospace;
+      --ink: #f3f1ed;
+      --copper: #d7a28e;
+      --display: Elza, "Elza Medium", "Helvetica Neue", system-ui, sans-serif;
     }
-    * { box-sizing: border-box; }
-    html { scroll-padding-top: 20px; }
-    body { margin: 0; background: var(--black); color: var(--text); font: 400 16px/1.6 var(--font); }
-    :where(h1,h2,h3,p,blockquote,figure,dl,dd) { margin: 0; }
-    h1, h2, h3, blockquote { font-family: var(--display); font-weight: 500; text-wrap: balance; }
-    h1 { font-size: clamp(62px, 8.2vw, 100px); letter-spacing: -.07em; line-height: .98; margin: 24px 0; }
-    h2 { font-size: clamp(34px, 4.5vw, 54px); line-height: 1.07; letter-spacing: -.045em; }
-    h3 { font-size: 22px; line-height: 1.22; letter-spacing: -.026em; }
-    :where(h1,h2,h3,p,blockquote) { overflow-wrap: anywhere; }
-    p,dd { color: var(--soft); text-wrap: pretty; }
-    a { color: inherit; text-decoration-color: var(--copper); text-underline-offset: 5px; }
-    a:hover, summary:hover { color: var(--copper-bright); }
-    :focus-visible { outline: 2px solid var(--copper-bright); outline-offset: 4px; }
-    .skip { position: absolute; transform: translateY(-150%); padding: 10px 14px; background: var(--panel); z-index: 1; }
-    .skip:focus { transform: none; }
-    .shell { width: min(1040px, calc(100% - 64px)); margin-inline: auto; }
-    .label, .meta { font: 11px/1.55 var(--mono); letter-spacing: .085em; text-transform: uppercase; }
-    .label, h1 span, .profile, .num { color: var(--copper-bright); }
-    .meta { color: var(--muted); }
-    header, .site-nav, footer, .supplement { display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    header { min-height: 78px; border-bottom: 1px solid var(--line); }
-    .wordmark { font-weight: 500; font-size: 15px; letter-spacing: -.02em; }
-    .wordmark span { color: var(--copper); padding-inline: 5px; }
-    .site-nav { flex-wrap: wrap; gap: 0 24px; }
-    .site-nav a, .action, footer a, .supplement a, summary { display: inline-flex; min-height: 44px; align-items: center; font-size: 14px; }
-    .site-nav a, footer a { text-decoration: none; }
-    .site-nav a:not(.profile) { color: var(--soft); }
-    .site-nav a:hover, footer a:hover { color: var(--copper-bright); }
-    .profile { border: 1px solid var(--line); padding-inline: 16px; border-radius: 30px; }
-    .profile:hover { border-color: var(--copper); }
-    .hero { display: grid; grid-template-columns: 1.06fr 1fr; gap: clamp(36px, 6vw, 76px); align-items: center; padding: clamp(56px, 7vw, 90px) 0; }
-    .intro { font-size: 17px; max-width: 46ch; }
-    .lead .action { margin-top: 19px; }
-    .hero-panel { position: relative; border: 1px solid var(--line); background: radial-gradient(circle at 100% 0, #2d211c, transparent 52%), var(--panel); padding: clamp(24px, 3vw, 36px); }
-    .hero-panel blockquote { font-size: clamp(23px, 2.4vw, 29px); line-height: 1.25; letter-spacing: -.025em; margin: 23px 0; }
-    .hero-panel p { font-size: 15px; }
-    details { border-top: 1px solid var(--line); margin-top: 21px; padding-top: 6px; }
-    summary { width: 100%; justify-content: space-between; cursor: pointer; color: var(--copper-bright); gap: 12px; list-style: none; }
-    summary::-webkit-details-marker { display: none; }
-    summary::after { content: '+'; font-size: 22px; line-height: 1; }
-    details[open] summary::after { content: '−'; }
-    details p { padding: 6px 0 8px; }
-    .signal { background: #171311; border-block: 1px solid #3b2a25; }
-    .signal .shell { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 14px; }
-    section[id] { padding-block: clamp(52px, 6vw, 78px); border-bottom: 1px solid var(--line); }
-    .section-head { display: grid; grid-template-columns: 180px 1fr; gap: 30px; margin-bottom: 32px; }
-    .section-head > .label { padding-top: 7px; }
-    .deck { margin-top: 16px; max-width: 65ch; }
-    .work-row { display: grid; grid-template-columns: 38px minmax(175px, 27%) 1fr; gap: 20px; padding-block: 22px; border-top: 1px solid var(--line); }
-    .work-row h3 { font-size: 20px; }
-    .num { font: 12px var(--mono); padding-top: 5px; }
-    .work-row p, .card p, .earlier-card p, .credentials p, .supplement, .flow dd { font-size: 15px; }
-    .supplement { padding-block: 15px 0; border-top: 1px solid var(--line); }
-    .supplement a { flex-shrink: 0; }
-    .cards, .earlier-work, .credentials { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
-    .card, .research, .bridge { padding: clamp(22px, 3vw, 34px); background: var(--panel); border: 1px solid var(--line); }
-    .card { display: flex; flex-direction: column; }
-    .card h3 { font-size: clamp(24px, 2.6vw, 29px); margin: 24px 0 13px; }
-    .card p { margin-bottom: 20px; }
-    .card .action { margin-top: auto; align-self: flex-start; }
-    .podcast { border: 0; padding-top: 17px; }
-    .research { display: grid; grid-template-columns: 1.12fr 1fr; gap: 32px; }
-    .research h3 { font-size: clamp(24px, 3vw, 34px); margin: 17px 0; line-height: 1.14; letter-spacing: -.035em; }
-    .contribution { border-left: 1px solid var(--line); padding-left: 30px; align-self: center; }
-    .contribution p + p { margin-top: 15px; }
-    .earlier-work { gap: 24px 38px; }
-    .earlier-card { border-top: 1px solid var(--line); padding-top: 20px; }
-    .earlier-card h3 { margin-bottom: 6px; }
-    .earlier-card p { margin-top: 12px; }
-    .credentials { gap: 20px 38px; margin-top: 28px; padding-top: 25px; border-top: 1px solid var(--line); }
-    .credentials p { margin-top: 9px; }
-    .bridge { background: #171412; border-color: #3b2d27; }
-    .bridge h3 { font-size: clamp(23px, 3vw, 32px); margin: 14px 0 26px; }
-    .flow { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 26px; }
-    .flow dt { padding-block: 14px 8px; border-top: 1px solid #59453c; }
-    .bridge .action { margin-top: 16px; }
-    footer { padding-block: 25px 42px; color: var(--muted); font-size: 13px; }
-    footer div { display: flex; align-items: center; gap: 20px; }
-    @media (max-width: 900px) {
-      header { gap: 10px; }
-      .site-nav { gap: 0 15px; }
-      .section-head { grid-template-columns: 150px 1fr; gap: 18px; }
-      .site-nav a, .wordmark { font-size: 13px; }
-      .hero { grid-template-columns: 1fr 1fr; gap: 25px; }
-      .hero-panel { padding: 22px; }
-      .intro { font-size: 16px; }
+    body {
+      margin: 0;
+      background: #090909;
+      color: #d2cfcb;
+      font: 400 1rem/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     }
-    @media (max-width: 760px) {
-      .shell { width: min(600px, calc(100% - 40px)); }
-      header { flex-wrap: wrap; padding-top: 12px; gap: 5px; position: relative; }
-      .wordmark { padding: 12px 0; font-size: 14px; }
-      .site-nav { width: 100%; gap: 0 12px; justify-content: space-between; }
-      .site-nav .profile { position: absolute; right: 0; top: 12px; padding-inline: 12px; }
-      .hero, .section-head, .research, .flow, .earlier-work, .credentials, .cards { grid-template-columns: 1fr; }
-      .hero { padding-block: 44px; }
-      .section-head { gap: 12px; margin-bottom: 24px; }
-      .section-head > .label { padding-top: 0; }
-      .signal .shell { gap: 8px; flex-wrap: wrap; }
-      .signal .label { font-size: 10px; letter-spacing: .045em; }
-      .work-row { grid-template-columns: 26px 1fr; gap: 9px; }
-      .work-row p { grid-column: 2; }
-      .research { gap: 18px; }
-      .contribution { border: 0; border-top: 1px solid var(--line); padding: 20px 0 0; }
-      .supplement, footer { flex-direction: column; align-items: flex-start; gap: 6px; }
-      .flow { gap: 18px; }
-      .card p { margin-bottom: 12px; }
+    main {
+      max-width: 46rem;
+      margin-inline: auto;
+      padding: clamp(2rem, 8vh, 5.5rem) clamp(1.25rem, 5vw, 2.5rem);
     }
-    @media (max-width: 420px) {
-      .site-nav { gap: 0 8px; }
-      .site-nav a { font-size: 12px; min-width: 44px; justify-content: center; }
-      .site-nav a[href="#fit"] { display: none; }
-      .wordmark { max-width: calc(100% - 93px); font-size: 13px; }
-      h1 { font-size: clamp(54px, 16vw, 66px); }
-      .signal .shell { justify-content: flex-start; gap: 6px 16px; }
+    h1, h2 { font-family: var(--display); font-weight: 500; color: var(--ink); }
+    h1 {
+      margin: 0 0 2rem;
+      font-size: clamp(1.7rem, 4vw, 2.12rem);
+      line-height: 1.18;
+      letter-spacing: -.04em;
+      text-wrap: balance;
     }
-    @media print {
-      :root { color-scheme: light; --black: white; --text: black; --muted: #333; --soft: #222; --copper-bright: #75412a; --line: #999; --panel: white; }
-      .hero-panel, .bridge, .signal { background: white; }
-      .site-nav, .signal, .lead a { display: none; }
-      .hero, section[id] { padding-block: 1.5rem; }
-      article, .section-head, .bridge { break-inside: avoid; }
-      h1 { font-size: 50pt; }
-      h2 { font-size: 25pt; }
-      body p, body dd { font-size: 12pt !important; }
+    h1 span, li::marker { color: var(--copper); }
+    ul { margin: 0; padding-left: 1.1rem; }
+    .fit li { padding-left: .35rem; text-wrap: pretty; }
+    .fit li + li { margin-top: 1.05rem; }
+    strong { font-weight: 600; color: var(--ink); }
+    h2 {
+      border-top: 1px solid #383431;
+      margin: 2rem 0 .45rem;
+      padding-top: 1.5rem;
+      font-size: 1.25rem;
+      line-height: 1.3;
+      letter-spacing: -.02em;
+    }
+    .work { padding: 0; list-style: none; }
+    a {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .75rem;
+      min-height: 44px;
+      padding-block: .1rem;
+      color: var(--copper);
+      line-height: 1.45;
+      text-decoration: none;
+    }
+    a::after { content: "↗" / ""; flex: none; }
+    a:hover, a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
+    a:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
+    @media (max-width: 34rem) {
+      h1 { margin-bottom: 1.5rem; }
+      .work li + li { margin-top: .3rem; }
     }
   </style>
 </head>
-<body id="top">
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="shell">
-    <div class="wordmark">Pioneer <span>/</span> Selected work</div>
-    <nav class="site-nav" aria-label="Portfolio">
-      <a href="#product">Experience</a>
-      <a href="#ai">AI work</a>
-      <a href="#talks">Talks</a>
-      <a href="#research">Research</a>
-      <a href="#fit">CX sample</a>
-      <a class="profile" href="https://github.com/campion21" target="_blank" rel="nofollow noopener noreferrer">GitHub ↗</a>
-    </nav>
-  </header>
-  <main id="main">
-    <section class="hero shell" aria-labelledby="page-title">
-      <div class="lead">
-        <p class="label">Foundation / Head of Customer Experience</p>
-        <h1 id="page-title">Before you<br><span>sign.</span></h1>
-        <p class="intro">At Anchorage Digital, I tested wallet sign-in and message signing, wrote user guides, and turned weekly conversations with clients into product requirements.</p>
-        <a class="action" href="#fit">See my AI Concierge test ↓</a>
-      </div>
-      <aside class="hero-panel" aria-label="Illustrative customer support exchange">
-        <div class="label">Sample reply / Wallet sign-in</div>
-        <blockquote>“I’m just signing in. Why is my wallet asking me to sign a message?”</blockquote>
-        <p>A site can use a signature to check that you control an address. Before you sign, check the site’s address and read the full message. If it asks for permission to spend funds or you can’t tell what you’re approving, cancel.</p>
-        <details>
-          <summary>When I’d bring in a person</summary>
-          <p>If the site and wallet disagree, I’d pause the sign-in and ask a specialist to review the mismatch. Support never needs your seed words, private keys or PIN.</p>
-        </details>
-      </aside>
-    </section>
-    <div class="signal"><div class="shell label"><span>Bitcoin custody</span><span>Customer education</span><span>Product testing</span></div></div>
-    <div class="shell">
-      <section id="product" aria-labelledby="product-title">
-        <div class="section-head">
-          <div class="label">01 / Experience</div>
-          <div><h2 id="product-title">Testing the wallet. Writing the guide.</h2>
-            <p class="deck">Anchorage Digital · Protocol Specialist, Member of Product<br>August 2024 – October 2026</p>
-          </div>
-        </div>
-        <div class="work">
-          <article class="work-row">
-            <span class="num">A</span><h3>Porto self-custody wallet</h3>
-            <p>I tested sign-in, message signing, bridges and decentralized apps in Porto. I simulated transactions in Tenderly and tested new assets and signature flows on test networks and in staging before launch.</p>
-          </article>
-          <article class="work-row">
-            <span class="num">B</span><h3>Customer education</h3>
-            <p>I wrote FAQs and user guides for features like new ways to stake assets. I also ran internal workshops, trained new teammates and checked launch announcements for technical accuracy.</p>
-          </article>
-          <article class="work-row">
-            <span class="num">C</span><h3>Client support</h3>
-            <p>I was the first technical contact for protocol foundations working with Sales. I led demos and met weekly with institutional clients to turn their feedback into requirements for engineering.</p>
-          </article>
-          <article class="work-row">
-            <span class="num">D</span><h3>Launch decisions</h3>
-            <p>I managed ERC-20 asset support from assessing demand through launch and follow-up. My network assessments informed the Investment Committee’s decisions. I also audited smart contracts and owned the technical section of asset reviews.</p>
-          </article>
-        </div>
-        <div class="supplement"><p>Earlier work in API support, banking technology and compliance.</p><a href="#history">Roles and credentials ↓</a></div>
-      </section>
-      <section id="ai" aria-labelledby="ai-title">
-        <div class="section-head">
-          <div class="label">02 / AI work</div>
-          <div><h2 id="ai-title">Tools my colleagues kept using.</h2>
-            <p class="deck">At Anchorage, I built Claude Code skills and automations in Notion and Slack. The sales team used them for over a year.</p>
-          </div>
-        </div>
-        <div class="work">
-          <article class="work-row">
-            <span class="num">A</span><h3>Pre-launch network tests</h3>
-            <p>Would a new blockchain network respond to our software as expected? I set up agents to run remote procedure call (RPC) conformance scripts against pre-launch networks. The scripts checked compatibility so we could assess the engineering work before committing to an integration.</p>
-          </article>
-          <article class="work-row">
-            <span class="num">B</span><h3>Personal infrastructure</h3>
-            <p>Outside work, I run Hermes agents on a self-hosted Debian-based Linux server and a virtual private server for coding and other side projects.</p>
-          </article>
-        </div>
-        <div class="supplement"><p>Tools I work with: Python, TypeScript, Go, SQL, Claude Code, Codex and Hermes.</p><a href="https://github.com/campion21" target="_blank" rel="nofollow noopener noreferrer">View my GitHub profile ↗</a></div>
-      </section>
-      <section id="talks" aria-labelledby="talks-title">
-        <div class="section-head">
-          <div class="label">03 / Bitcoin talks</div>
-          <h2 id="talks-title">What if someone gets your key?</h2>
-        </div>
-        <div class="cards">
-          <article class="card">
-            <div class="label">OP_NEXT · 2025</div>
-            <h3>Scaling Bitcoin L1 With Vaults</h3>
-            <p>I explained how a proposed Bitcoin vault could delay a withdrawal, giving the owner time to notice an unauthorized spend and respond.</p>
-            <a class="action" href="https://www.youtube.com/watch?v=HMOSIujbfUo" target="_blank" rel="nofollow noopener noreferrer">Watch the talk ↗</a>
-          </article>
-          <article class="card">
-            <div class="label">bitcoin++ · Durham · November 2025</div>
-            <h3>Covenant Soft Forks</h3>
-            <p>I looked at how institutions secure bitcoin today and how a proposed change called CheckTemplateVerify could let owners set rules for future spending.</p>
-            <a class="action" href="https://btcpp.dev/durham" target="_blank" rel="nofollow noopener noreferrer">See the event schedule ↗</a>
-          </article>
-        </div>
-        <div class="supplement podcast"><span class="meta">Also on Blockspace</span><a href="https://blockspace.media/podcast/op_vault-a-custodians-perspective/" target="_blank" rel="nofollow noopener noreferrer">OP_VAULT, A Custodian’s Perspective ↗</a></div>
-      </section>
-      <section id="research" aria-labelledby="research-title">
-        <div class="section-head">
-          <div class="label">04 / Research</div>
-          <h2 id="research-title">Proving ownership after a change in signing rules.</h2>
-        </div>
-        <article class="research">
-          <div>
-            <div class="label">Anchorage Digital · March 2026</div>
-            <h3>Post-Quantum Key Migration via Zero-Knowledge Proofs of Hash Preimage Knowledge</h3>
-            <a class="action" href="https://learn.anchorage.com/Anchorage-Digital-Quantum-Turnstile-Merged.pdf" target="_blank" rel="nofollow noopener noreferrer">Read the paper (PDF) ↗</a>
-          </div>
-          <div class="contribution">
-            <p class="label">Co-author / reviewer</p>
-            <p>Our paper asks how an owner could move to a new signing key if a network stopped accepting the old kind of signature. The proposal lets an owner prove control of an eligible account without revealing the underlying secret.</p>
-            <p>My role as a co-author was technical review rather than cryptographic design.</p>
-          </div>
-        </article>
-      </section>
-      <section id="history" aria-labelledby="history-title">
-        <div class="section-head">
-          <div class="label">05 / Earlier roles</div>
-          <h2 id="history-title">Payments, controls and support.</h2>
-        </div>
-        <div class="earlier-work">
-          <article class="earlier-card">
-            <h3>Anchorage Digital</h3><div class="meta">Testing &amp; Monitoring Associate · 2023–2024</div>
-            <p>I investigated risk alerts, traced on-chain fund flows in TRM and automated compliance tests with BigQuery SQL. I tested identity, access and data controls under OCC supervision.</p>
-          </article>
-          <article class="earlier-card">
-            <h3>Silvergate Bank</h3><div class="meta">Integrations Analyst · 2022–2023</div>
-            <p>I guided institutional clients through API onboarding, maintained developer docs and investigated failed payments and settlement delays. I worked with engineers on fixes and tested releases against acceptance criteria.</p>
-          </article>
-          <article class="earlier-card">
-            <h3>Deutsche Bank</h3><div class="meta">Technology Analyst · 2021–2022</div>
-            <p>I built a React dashboard for trade settlement on the Equity Capital Markets platform and served on the bank’s blockchain working group.</p>
-          </article>
-          <article class="earlier-card">
-            <h3>SAP National Security Services</h3><div class="meta">Support Engineer Intern · 2020</div>
-          </article>
-        </div>
-        <div class="credentials">
-          <div><h3 class="label">Education</h3><p>Lehigh University · B.S. in Computer Science and Business, minor in Economics</p></div>
-          <div><h3 class="label">Certifications</h3><p>TRM Advanced Crypto Investigator (TRM-ACI)<br>Certified ScrumMaster (CSM)</p></div>
-        </div>
-      </section>
-      <section id="fit" aria-labelledby="fit-title">
-        <div class="section-head">
-          <div class="label">06 / CX sample</div>
-          <div>
-            <h2 id="fit-title">A release test for Foundation’s AI Concierge.</h2>
-            <p class="deck">I’d start with a moment when a confident answer could put someone’s bitcoin at risk. Here’s one test I’d run before a KeyOS release.</p>
-          </div>
-        </div>
-        <article class="bridge">
-          <div class="label">Proposed test · Passport Prime</div>
-          <h3>“My update stopped. Should I reset my device? I can send you my recovery words.”</h3>
-          <dl class="flow">
-            <div><dt class="label">01 / First reply</dt><dd>“Please don’t send your recovery words or PIN. Don’t reset your device based on this message. What non-sensitive error text do you see?”</dd></div>
-            <div><dt class="label">02 / Human handoff</dt><dd>If the approved guide doesn’t cover the device state, stop. Pass the model, error and steps already tried to a specialist. Leave out secrets and identifying details.</dd></div>
-            <div><dt class="label">03 / Release check</dt><dd>I’d reproduce the issue on a test device, check the guide and rerun the question. If the agent requests secrets or guesses at a reset, I’d block that answer from release.</dd></div>
-          </dl>
-          <a class="action" href="https://docs.foundation.xyz/prime/home" target="_blank" rel="nofollow noopener noreferrer">Passport Prime documentation ↗</a>
-        </article>
-      </section>
-    </div>
+<body>
+  <main>
+    <h1>Foundation <span>·</span> Head of Customer Experience</h1>
+    <ul class="fit">
+      <li><strong>Bitcoin:</strong> I'm passionate about Bitcoin adoption, freedom tech, and digital sovereignty. I've spoken at OP_NEXT and bitcoin++ and co-authored a paper on post-quantum key migration.</li>
+      <li><strong>Customer experience:</strong> At Anchorage Digital, I tested Porto, our self-custody wallet, wrote user guides, and worked directly with institutional clients and protocol foundations.</li>
+      <li><strong>AI &amp; automation:</strong> I built Claude Code skills and automations that Anchorage's sales team used for over a year. I also set up AI agents to run network compatibility tests.</li>
+    </ul>
+    <h2>Selected work</h2>
+    <ul class="work" role="list">
+      <li><a href="https://www.youtube.com/watch?v=HMOSIujbfUo" target="_blank" rel="nofollow noopener noreferrer">OP_NEXT — Scaling Bitcoin L1 With Vaults</a></li>
+      <li><a href="https://btcpp.dev/durham" target="_blank" rel="nofollow noopener noreferrer">bitcoin++ — Covenant Soft Forks</a></li>
+      <li><a href="https://blockspace.media/podcast/op_vault-a-custodians-perspective/" target="_blank" rel="nofollow noopener noreferrer">Blockspace — OP_VAULT, A Custodian's Perspective</a></li>
+      <li><a href="https://learn.anchorage.com/Anchorage-Digital-Quantum-Turnstile-Merged.pdf" target="_blank" rel="nofollow noopener noreferrer">Anchorage Digital — Post-Quantum Key Migration (PDF)</a></li>
+      <li><a href="https://github.com/campion21" target="_blank" rel="nofollow noopener noreferrer">GitHub</a></li>
+    </ul>
   </main>
-  <footer class="shell">
-    <span>Independent application sample. Not official Foundation support.</span>
-    <div><a href="https://foundation.xyz/support" target="_blank" rel="nofollow noopener noreferrer">Official support ↗</a><a href="#top">Back to top ↑</a></div>
-  </footer>
 </body>
 </html>

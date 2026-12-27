@@ -1,6 +1,6 @@
 # Pioneer
 
-A one-page portfolio about Bitcoin custody, customer education, product testing and AI-assisted work. The sample support responses and release test are independent proposals, not Foundation policy or a live support service.
+A short application for Foundation’s Head of Customer Experience role, with selected talks, research and a GitHub profile.
 
 ## Preview and deployment
 
