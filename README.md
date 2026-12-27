@@ -1,25 +1,11 @@
-# Independent Application Work Sample
+# Pioneer
 
-A small anonymous first draft focused on Bitcoin protocol communication, the Anchorage Digital post-quantum migration paper, and regulated-custody product experience.
+A one-page portfolio about Bitcoin custody, customer education, product testing and AI-assisted work. The sample support responses and release test are independent proposals, not Foundation policy or a live support service.
 
-## Foundation Pages reviewed
+## Preview and deployment
 
-This draft references Foundation's public Home, About, Head of Customer Experience role, Passport Prime product page, Support Center, Foundation Docs home, Passport Prime home/setup/troubleshooting, FAQs, Safety Handling and Support, KeyOS security model, developer home, and public `llms.txt` / `llms-full.txt` indexes.
+Open `index.html` in a browser. GitHub Pages serves the root of `main` directly. There is no build step, JavaScript, analytics, form, external font download or embedded media. Display headings use Elza when installed, with system sans-serif fallbacks.
 
-Design choices follow Foundation's current public pages: near-black background, white/soft-gray text, muted copper accent, Elza headings and system-sans body text, restrained nav, and minimal card borders. The public Elza WOFF2 is loaded from `https://foundation.xyz/fonts/`; the font file is not bundled or redistributed. If Foundation changes its URL or cross-origin policy, system sans is the fallback.
+## Privacy
 
-## Preview
-
-Open `index.html` in a browser. This folder contains a static page only; no build step, dependencies, analytics, cookies, or backend.
-
-## GitHub Pages
-
-This site is intended for the root of the public `pioneer` repository. Enable Pages from `main` / root in repository Settings → Pages after the initial push.
-
-## Accuracy
-
-- Does not include candidate name or personal contact details.
-- Talk and paper claims link to public source pages; the post-quantum paper is labeled co-author/reviewer, not cryptographic designer.
-- Anchorage experience is based on the supplied resume.
-- Customer-experience process is an independent proposed approach, not Foundation policy or existing Foundation work.
-- Foundation brand font is externally referenced, not copied into this repository.
+The page asks cooperating crawlers not to index or follow it. It does not host a resume or publish personal contact details. All external links open only on request, without a referrer. The repository, commit history, linked public profile, talks and paper are public and can identify the applicant. Crawler directives are not access controls.
