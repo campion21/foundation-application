@@ -30,29 +30,37 @@
     <section class="home-hero" aria-labelledby="page-title">
       <h1 id="page-title"><span class="org">Foundation</span><span class="name">Sean Ryan</span><span class="role">Head of Customer Experience</span></h1>
 
-      <ul class="fit-list" role="list">
-        <li>
-          <span class="fit-label">Bitcoin</span>
-          <p>I’m passionate about Bitcoin adoption, freedom tech, and digital sovereignty. I’ve spoken at OP_NEXT and bitcoin++ and co-authored a paper on post-quantum key migration. I’ve used Foundation’s Envoy since 2022.</p>
-        </li>
-        <li>
-          <span class="fit-label">Customer experience</span>
-          <p>At Anchorage Digital, I tested Porto, our self-custody wallet, wrote user guides, and worked directly with institutional clients and protocol foundations.</p>
-        </li>
-        <li>
-          <span class="fit-label">AI &amp; automation</span>
-          <p>I built Claude Code skills and automations that Anchorage’s sales team used for over a year. I also set up AI agents to run network compatibility tests.</p>
-        </li>
-      </ul>
-    </section>
+      <div class="home-tabs">
+        <div class="profile-tabs" role="tablist" aria-label="About Sean">
+          <button class="profile-tab is-active" id="tab-personal" type="button" role="tab" aria-selected="true" aria-controls="panel-personal" tabindex="0">Personal</button>
+          <button class="profile-tab" id="tab-professional" type="button" role="tab" aria-selected="false" aria-controls="panel-professional" tabindex="-1">Professional</button>
+        </div>
 
-    <section class="home-tabs" aria-label="About Sean">
-      <div class="profile-tabs" role="tablist" aria-label="About Sean">
-        <button class="profile-tab is-active" id="tab-personal" type="button" role="tab" aria-selected="true" aria-controls="panel-personal" tabindex="0">Personal</button>
-        <button class="profile-tab" id="tab-professional" type="button" role="tab" aria-selected="false" aria-controls="panel-professional" tabindex="-1">Professional</button>
+        <div class="profile-panel" id="panel-personal" role="tabpanel" aria-labelledby="tab-personal" tabindex="0">
+          <p class="profile-copy">I’ve been a Foundation user since 2022. Since then, I’ve attended Triangle BitDevs and occasionally led the meeting, and helped friends and family through self-custody. I’m big on self-hosting (StartOS and a VPS) and using Lightning.</p>
+        </div>
+
+        <div class="profile-panel" id="panel-professional" role="tabpanel" aria-labelledby="tab-professional" tabindex="0" hidden>
+          <ul class="profile-points" role="list">
+            <li class="profile-point">
+              <span class="profile-point-label">AI &amp; automation</span>
+              <p>I built Claude Code skills and Notion/Slack automations that Anchorage’s sales team used for over a year, and set up AI agents to run RPC conformance tests for pre-launch blockchain networks.</p>
+            </li>
+            <li class="profile-point">
+              <span class="profile-point-label">Customer contact</span>
+              <p>I was the first technical point of contact for large protocol foundations and led client demos. I also held weekly check-ins with large institutional clients and turned their feedback into requirements.</p>
+            </li>
+            <li class="profile-point">
+              <span class="profile-point-label">Self-custody testing</span>
+              <p>I worked extensively on Porto, Anchorage’s self-custody wallet, testing sign-in, message signing, bridge integrations, and dApp flows. I ran pre-launch tests of new assets, dApps, wallet sign-in, and other signature flows before customer exposure.</p>
+            </li>
+            <li class="profile-point">
+              <span class="profile-point-label">Documentation</span>
+              <p>I wrote FAQs and user guides for complex features and ran internal workshops. At Silvergate, I ran API onboarding from test API keys through staging, maintained developer docs, and wrote requirements and acceptance criteria for new releases.</p>
+            </li>
+          </ul>
+        </div>
       </div>
-      <div class="profile-panel" id="panel-personal" role="tabpanel" aria-labelledby="tab-personal" tabindex="0"></div>
-      <div class="profile-panel" id="panel-professional" role="tabpanel" aria-labelledby="tab-professional" tabindex="0" hidden></div>
     </section>
 
     <section class="home-work" aria-labelledby="work-title">
