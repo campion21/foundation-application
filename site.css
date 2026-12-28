@@ -810,24 +810,11 @@ body.home-page {
   border-top: 1px solid var(--line);
 }
 .why-editorial {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  align-items: start;
-  gap: clamp(.8rem, 1.25vw, 1.05rem);
   padding-top: clamp(1rem, 2vw, 1.5rem);
-}
-.why-mark {
-  color: var(--copper);
-  font-family: var(--display);
-  font-size: clamp(5.2rem, 8vw, 7.4rem);
-  font-weight: 500;
-  line-height: .58;
-  opacity: .9;
 }
 .why-copy {
   max-width: 43rem;
   margin: 0;
-  padding-top: .1rem;
   color: var(--body);
   font-size: clamp(1.18rem, 1.7vw, 1.5rem);
   line-height: 1.58;
@@ -1043,9 +1030,6 @@ body.home-page {
 }
 
 @media (max-width: 560px) {
-  .why-editorial { grid-template-columns: 1fr; gap: 0; }
-  .why-mark { display: none; }
-  .why-copy { padding-top: 0; }
   .profile-point {
     grid-template-columns: 1fr;
     gap: .3rem;
