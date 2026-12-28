@@ -823,17 +823,30 @@ body.home-page {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
+  isolation: isolate;
   width: 100%;
   height: 100%;
   padding: clamp(1rem, 2.4vw, 1.55rem);
   overflow: hidden;
-  background:
-    radial-gradient(100% 120% at 100% 0%, rgba(255, 240, 226, .62), transparent 58%),
-    linear-gradient(90deg, rgba(29, 21, 15, .08) 1px, transparent 1px),
-    linear-gradient(rgba(29, 21, 15, .055) 1px, transparent 1px),
-    #d8af95;
-  background-size: auto, 3.1rem 100%, 100% 1.9rem, auto;
-  color: #1d150f;
+  background: #17191a;
+  color: #fffaf3;
+}
+.vault-poster::before {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  background: linear-gradient(90deg, rgba(10, 11, 12, .5), rgba(10, 11, 12, .13) 70%), linear-gradient(0deg, rgba(10, 11, 12, .57), transparent 70%);
+  content: "";
+}
+.vault-poster > img {
+  position: absolute;
+  z-index: -3;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: grayscale(1);
 }
 .vault-meta, .vault-title { position: relative; z-index: 1; }
 .vault-meta {
@@ -849,14 +862,14 @@ body.home-page {
 .vault-title { display: flex; flex-direction: column; align-items: flex-start; }
 .vault-op {
   display: block;
-  color: #1d150f;
+  color: #fffaf3;
   font-family: var(--display);
   font-weight: 700;
   font-size: clamp(2.35rem, 7vw, 4.75rem);
   line-height: .82;
   letter-spacing: -.075em;
 }
-.vault-op span { color: #9a5838; }
+.vault-op span { color: #e3aa8e; }
 .vault-sub {
   display: block;
   margin-top: .55rem;
