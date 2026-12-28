@@ -1,6 +1,6 @@
 # Pioneer
 
-A short application for Foundation’s Head of Customer Experience role, with selected talks, research and a GitHub profile. The OP_NEXT talk and the Anchorage Digital paper each have a visual work page, built from the talk transcript, the paper and local images from those sources.
+A short application for Foundation’s Head of Customer Experience role, with selected presentations, research and a GitHub profile. The OP_NEXT presentation and the Anchorage Digital paper each have a visual work page, built from the transcript, the paper and local images from those sources.
 
 ## Preview and deployment
 
