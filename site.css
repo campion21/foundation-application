@@ -812,7 +812,7 @@ body.home-page {
 .why-editorial {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr);
-  align-items: center;
+  align-items: start;
   gap: clamp(.8rem, 1.25vw, 1.05rem);
   padding-top: clamp(1rem, 2vw, 1.5rem);
 }
@@ -823,7 +823,6 @@ body.home-page {
   font-weight: 500;
   line-height: .58;
   opacity: .9;
-  transform: translateY(.12em);
 }
 .why-copy {
   max-width: 43rem;
@@ -834,11 +833,6 @@ body.home-page {
   line-height: 1.58;
   text-wrap: pretty;
 }
-.why-copy:empty::before {
-  content: "Your Why Foundation note goes here.";
-  color: var(--muted);
-}
-
 .home-work {
   padding: clamp(2.2rem, 4.5vw, 3.8rem) 0 clamp(4rem, 8vw, 7rem);
   border-top: 1px solid var(--line);
@@ -859,15 +853,6 @@ body.home-page {
   line-height: 1;
   letter-spacing: -.05em;
 }
-.home-section-meta {
-  color: var(--muted);
-  font-family: var(--mono);
-  font-size: .64rem;
-  line-height: 1.4;
-  letter-spacing: .09em;
-  text-transform: uppercase;
-}
-
 .features {
   display: grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -1044,7 +1029,6 @@ body.home-page {
 }
 
 @media (max-width: 560px) {
-  .home-section-meta { display: none; }
   .why-editorial { grid-template-columns: 1fr; gap: 0; }
   .why-mark { display: none; }
   .why-copy { padding-top: 0; }
