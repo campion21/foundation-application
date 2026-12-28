@@ -833,6 +833,20 @@ body.home-page {
   line-height: 1.58;
   text-wrap: pretty;
 }
+.home-ai {
+  padding: clamp(2.2rem, 4.5vw, 3.8rem) 0 clamp(2.2rem, 4.5vw, 3.8rem);
+  border-top: 1px solid var(--line);
+}
+.ai-copy {
+  max-width: 46rem;
+  color: var(--body);
+  font-size: clamp(1.02rem, 1.1vw, 1.08rem);
+  line-height: 1.7;
+  text-wrap: pretty;
+}
+.ai-copy p { margin: 0; }
+.ai-copy p + p { margin-top: 1.15rem; }
+
 .home-work {
   padding: clamp(2.2rem, 4.5vw, 3.8rem) 0 clamp(4rem, 8vw, 7rem);
   border-top: 1px solid var(--line);
