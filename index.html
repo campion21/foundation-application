@@ -5,90 +5,109 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#090909">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; img-src data:; base-uri 'none'; form-action 'none'">
-  <meta name="description" content="Bitcoin talks, wallet testing and customer education. An independent portfolio for Foundation’s Head of Customer Experience role.">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; font-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+  <meta name="description" content="Bitcoin research, talks and customer experience. An independent portfolio for Foundation’s Head of Customer Experience role.">
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%23151515'/%3E%3Cpath d='M7 17l6 6L25 9' stroke='%23d7a28e' fill='none' stroke-width='3'/%3E%3C/svg%3E">
   <meta name="robots" content="noindex, nofollow, nosnippet, noarchive">
   <meta name="googlebot" content="noindex, nofollow, nosnippet, noarchive">
   <meta name="bingbot" content="noindex, nofollow, nosnippet, noarchive">
   <title>Foundation · Head of Customer Experience</title>
-  <style>
-    :root {
-      color-scheme: dark;
-      --ink: #f3f1ed;
-      --copper: #d7a28e;
-      --display: Elza, "Elza Medium", "Helvetica Neue", system-ui, sans-serif;
-    }
-    body {
-      margin: 0;
-      background: #090909;
-      color: #d2cfcb;
-      font: 400 1rem/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    }
-    main {
-      max-width: 46rem;
-      margin-inline: auto;
-      padding: clamp(2rem, 8vh, 5.5rem) clamp(1.25rem, 5vw, 2.5rem);
-    }
-    h1, h2 { font-family: var(--display); font-weight: 500; color: var(--ink); }
-    h1 {
-      margin: 0 0 2rem;
-      font-size: clamp(1.7rem, 4vw, 2.12rem);
-      line-height: 1.18;
-      letter-spacing: -.04em;
-      text-wrap: balance;
-    }
-    h1 span, li::marker { color: var(--copper); }
-    ul { margin: 0; padding-left: 1.1rem; }
-    .fit li { padding-left: .35rem; text-wrap: pretty; }
-    .fit li + li { margin-top: 1.05rem; }
-    strong { font-weight: 600; color: var(--ink); }
-    h2 {
-      border-top: 1px solid #383431;
-      margin: 2rem 0 .45rem;
-      padding-top: 1.5rem;
-      font-size: 1.25rem;
-      line-height: 1.3;
-      letter-spacing: -.02em;
-    }
-    .work { padding: 0; list-style: none; }
-    a {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: .75rem;
-      min-height: 44px;
-      padding-block: .1rem;
-      color: var(--copper);
-      line-height: 1.45;
-      text-decoration: none;
-    }
-    a::after { content: "↗" / ""; flex: none; }
-    a[href$=".html"]::after { content: "→" / ""; }
-    a:hover, a:focus-visible { color: var(--ink); text-decoration: underline; text-underline-offset: .25em; }
-    a:focus-visible { outline: 2px solid var(--copper); outline-offset: 3px; }
-    @media (max-width: 34rem) {
-      h1 { margin-bottom: 1.5rem; }
-      .work li + li { margin-top: .3rem; }
-    }
-  </style>
+  <link rel="preload" href="assets/fonts/instrument-sans-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="site.css">
 </head>
-<body>
-  <main>
-    <h1>Foundation <span>·</span> Head of Customer Experience</h1>
-    <ul class="fit">
-      <li><strong>Bitcoin:</strong> I'm passionate about Bitcoin adoption, freedom tech, and digital sovereignty. I've spoken at OP_NEXT and bitcoin++ and co-authored a paper on post-quantum key migration. I've used Foundation's Envoy since 2022.</li>
-      <li><strong>Customer experience:</strong> At Anchorage Digital, I tested Porto, our self-custody wallet, wrote user guides, and worked directly with institutional clients and protocol foundations.</li>
-      <li><strong>AI &amp; automation:</strong> I built Claude Code skills and automations that Anchorage's sales team used for over a year. I also set up AI agents to run network compatibility tests.</li>
-    </ul>
-    <h2>Selected work</h2>
-    <ul class="work" role="list">
-      <li><a href="op-next.html">OP_NEXT — Scaling Bitcoin L1 With Vaults</a></li>
-      <li><a href="https://btcpp.dev/durham" target="_blank" rel="nofollow noopener noreferrer">bitcoin++ — Covenant Soft Forks</a></li>
-      <li><a href="https://blockspace.media/podcast/op_vault-a-custodians-perspective/" target="_blank" rel="nofollow noopener noreferrer">Blockspace — OP_VAULT, A Custodian's Perspective</a></li>
-      <li><a href="quantum.html">Anchorage Digital — Post-Quantum Key Migration</a></li>
-      <li><a href="https://github.com/campion21" target="_blank" rel="nofollow noopener noreferrer">GitHub</a></li>
-    </ul>
+<body class="home-page">
+  <a class="skip" href="#main">Skip to content</a>
+
+  <header class="masthead">
+    <div class="masthead-inner">
+      <span class="masthead-mark">Application</span>
+      <span class="masthead-meta">2026</span>
+    </div>
+  </header>
+
+  <main id="main" class="home">
+    <section class="home-hero" aria-labelledby="page-title">
+      <h1 id="page-title"><span class="org">Foundation</span><span class="role">Head of Customer Experience</span></h1>
+
+      <ul class="fit-list" role="list">
+        <li>
+          <span class="fit-label">Bitcoin</span>
+          <p>I’m passionate about Bitcoin adoption, freedom tech, and digital sovereignty. I’ve spoken at OP_NEXT and bitcoin++ and co-authored a paper on post-quantum key migration. I’ve used Foundation’s Envoy since 2022.</p>
+        </li>
+        <li>
+          <span class="fit-label">Customer experience</span>
+          <p>At Anchorage Digital, I tested Porto, our self-custody wallet, wrote user guides, and worked directly with institutional clients and protocol foundations.</p>
+        </li>
+        <li>
+          <span class="fit-label">AI &amp; automation</span>
+          <p>I built Claude Code skills and automations that Anchorage’s sales team used for over a year. I also set up AI agents to run network compatibility tests.</p>
+        </li>
+      </ul>
+    </section>
+
+    <section class="home-work" aria-labelledby="work-title">
+      <div class="home-section-head">
+        <h2 id="work-title">Selected work</h2>
+        <span class="home-section-meta">02 case studies</span>
+      </div>
+
+      <div class="features">
+        <a class="feature-card talk-card" href="op-next.html">
+          <figure class="feature-media">
+            <img src="assets/opnext-title.webp" width="1280" height="720" loading="lazy" decoding="async" alt="OP_NEXT title slide reading “Scaling base layer security — the economic case for vaults,” beside an illustration of a man seated at a table with gold bars.">
+          </figure>
+          <div class="feature-body">
+            <p class="feature-kicker"><span>01</span>OP_NEXT 2025 · Talk</p>
+            <h3>Scaling Bitcoin L1 With Vaults</h3>
+            <div class="feature-foot">
+              <span>28 min</span>
+              <span class="feature-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+
+        <a class="feature-card paper-card" href="quantum.html">
+          <figure class="feature-media">
+            <img src="assets/quantum-cover.webp" width="760" height="984" loading="lazy" decoding="async" alt="Cover of the Anchorage Digital paper Post-Quantum Key Migration via Zero-Knowledge Proofs of Hash Preimage Knowledge.">
+          </figure>
+          <div class="feature-body">
+            <p class="feature-kicker"><span>02</span>Anchorage Digital · Research</p>
+            <h3>Post-Quantum Key Migration</h3>
+            <div class="feature-foot">
+              <span>March 2026 · 50 pages</span>
+              <span class="feature-arrow" aria-hidden="true">→</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="more-links" aria-labelledby="also-title">
+        <h2 id="also-title">Also</h2>
+        <ul role="list">
+          <li>
+            <a href="https://btcpp.dev/durham" target="_blank" rel="nofollow noopener noreferrer">
+              <span class="more-label">Talk</span>
+              <span class="more-name">bitcoin++ — Covenant Soft Forks</span>
+              <span class="more-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://blockspace.media/podcast/op_vault-a-custodians-perspective/" target="_blank" rel="nofollow noopener noreferrer">
+              <span class="more-label">Podcast</span>
+              <span class="more-name">Blockspace — OP_VAULT, A Custodian’s Perspective</span>
+              <span class="more-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+          <li>
+            <a href="https://github.com/campion21" target="_blank" rel="nofollow noopener noreferrer">
+              <span class="more-label">Profile</span>
+              <span class="more-name">GitHub — campion21</span>
+              <span class="more-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        </ul>
+      </div>
+    </section>
   </main>
 </body>
 </html>

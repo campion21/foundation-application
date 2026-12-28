@@ -1,10 +1,10 @@
 # Pioneer
 
-A short application for Foundation’s Head of Customer Experience role, with selected talks, research and a GitHub profile. The OP_NEXT talk and the Anchorage Digital paper each have a visual work page, built from the talk transcript, the paper and local preview images.
+A short application for Foundation’s Head of Customer Experience role, with selected talks, research and a GitHub profile. The OP_NEXT talk and the Anchorage Digital paper each have a visual work page, built from the talk transcript, the paper and local images from those sources.
 
 ## Preview and deployment
 
-Open `index.html` in a browser. GitHub Pages serves the root of `main` directly. There is no build step, JavaScript, analytics, form, external font download or embedded media. Display headings use Elza when installed, with system sans-serif fallbacks. The work pages use locally stored images in `assets/` and share one stylesheet, `work.css`. The pages load no external images, scripts or fonts; the only embedded asset is the small inline favicon.
+Open `index.html` in a browser. GitHub Pages serves the root of `main` directly. There is no build step, JavaScript, analytics, form, external font download or embedded media. The site uses a self-hosted Instrument Sans variable font under the SIL Open Font License (`assets/fonts/OFL.txt`). The landing page and work pages share one stylesheet, `site.css`, and locally stored images in `assets/`. The pages load no external images, scripts or fonts; the only embedded asset is the small inline favicon.
 
 ## Privacy
 
