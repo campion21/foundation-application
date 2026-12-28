@@ -674,7 +674,7 @@ body.home-page {
   letter-spacing: .1em;
   text-transform: uppercase;
 }
-.masthead-mark { color: var(--ink); }
+.masthead-mark { color: var(--ink); font-size: .74rem; }
 .masthead-meta { color: var(--dim); }
 
 .home { max-width: var(--max); margin: 0 auto; padding: 0 var(--pad); }
@@ -691,8 +691,8 @@ body.home-page {
   color: var(--ink);
   font-family: var(--display);
   font-weight: 600;
-  font-size: clamp(3.05rem, 7vw, 6.4rem);
-  line-height: .94;
+  font-size: 1rem;
+  line-height: 1;
   letter-spacing: -.06em;
   text-wrap: balance;
 }
@@ -716,7 +716,22 @@ body.home-page {
   vertical-align: middle;
   background: currentColor;
 }
-.home-hero h1 .role { display: block; }
+.home-hero h1 .name {
+  display: block;
+  font-size: clamp(3.8rem, 7.5vw, 6.1rem);
+  line-height: .92;
+}
+.home-hero h1 .role {
+  display: block;
+  max-width: 14ch;
+  margin-top: .9rem;
+  color: var(--body);
+  font-size: clamp(2rem, 4vw, 3.8rem);
+  font-weight: 500;
+  line-height: .99;
+  letter-spacing: -.055em;
+  text-wrap: balance;
+}
 
 .fit-list {
   list-style: none;
@@ -748,6 +763,42 @@ body.home-page {
   line-height: 1.6;
   text-wrap: pretty;
 }
+
+.home-tabs {
+  width: min(100%, 54rem);
+  margin: -1.2rem 0 clamp(2.5rem, 5vw, 4rem);
+  padding-top: 1.1rem;
+  border-top: 1px solid var(--line-soft);
+}
+.profile-tabs {
+  display: flex;
+  width: fit-content;
+  gap: .25rem;
+  padding: .3rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(243, 241, 237, .025);
+}
+.profile-tab {
+  min-height: 44px;
+  padding: .65rem 1.15rem;
+  border: 0;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted);
+  font: 500 .9rem/1 var(--sans);
+  cursor: pointer;
+  transition: color .22s ease, background .22s ease, box-shadow .22s ease;
+}
+.profile-tab:hover { color: var(--ink); }
+.profile-tab.is-active {
+  background: var(--copper);
+  color: #17110e;
+  box-shadow: 0 2px 14px rgba(215, 162, 142, .14);
+}
+.profile-tab:focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+.profile-panel { min-height: 1.1rem; }
+.profile-panel[hidden] { display: none; }
 
 .home-work {
   padding: clamp(2.2rem, 4.5vw, 3.8rem) 0 clamp(4rem, 8vw, 7rem);
@@ -942,7 +993,8 @@ body.home-page {
     gap: 2.6rem;
     padding-top: clamp(2.8rem, 8vw, 4.5rem);
   }
-  .home-hero h1 { font-size: clamp(3rem, 10.4vw, 5rem); }
+  .home-hero h1 .name { font-size: clamp(3.3rem, 11vw, 5rem); }
+  .home-hero h1 .role { font-size: clamp(1.9rem, 6.7vw, 3rem); }
   .fit-list { max-width: 38rem; }
 }
 
